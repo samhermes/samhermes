@@ -5,6 +5,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import Sprite from "../img/sprite.svg";
 import Series from "../components/Series.astro";
 import WesterlyPlaceLogo from '../img/writing/westerly-place-logo.svg';
+import westerlyPlaceCover from "../img/writing/westerly-place-header.jpg";
 const featuredSeries = (await getCollection("series"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 1);
@@ -36,7 +37,7 @@ const series = (await getCollection("series"))
       
     <div class="series-image">
       <Image
-        src={featuredSeries[0].data.cover.imagePath}
+        src={westerlyPlaceCover}
         alt={featuredSeries[0].data.cover.alt}
         priority
         width={600}
