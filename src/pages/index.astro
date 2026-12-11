@@ -1,19 +1,16 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Sprite from "../img/sprite.svg";
-import GitHubIcon from "../img/github.svg";
-import Post from "../components/Post.astro";
 import Series from "../components/Series.astro";
-const posts = (await getCollection("posts"))
+import WesterlyPlaceLogo from '../img/writing/westerly-place-logo.svg';
+const featuredSeries = (await getCollection("series"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 5);
-const projects = (await getCollection("projects"))
-  .sort((a, b) => Number(a.data.order) - Number(b.data.order))
-  .slice(0, 4);
+  .slice(0, 1);
 const series = (await getCollection("series"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+  .slice(1, 4);
 ---
 
 <SiteLayout
@@ -23,38 +20,36 @@ const series = (await getCollection("series"))
   <Sprite />
   <h1 class="screen-reader-text">Home</h1>
 
-  <section class="home-intro">
-    <div class="intro">
-      <p>Making the web more human.</p>
+  <section class="home-featured-series" style={{backgroundColor: `#${featuredSeries[0].data.backgroundColor}`}}>
+    <div class="wrapper">
+      <div class="series-content">
+        <h2>
+          <a href={`/writing/${featuredSeries[0].data.slug}`}>
+            <WesterlyPlaceLogo />
+            <span class="screen-reader-text">{featuredSeries[0].data.title}</span>
+          </a>
+        </h2>
+        <p class="series-description">{featuredSeries[0].data.description}</p>
+        <p class="series-link"><a class="more" href={`/writing/${featuredSeries[0].data.slug}`}>Read the series<svg class="more-icon"><use xlink:href="#arrow"></use></svg></a></p>
+      </div>
+    </div>
+      
+    <div class="series-image">
+      <Image
+        src={featuredSeries[0].data.cover.imagePath}
+        alt={featuredSeries[0].data.cover.alt}
+        priority
+        width={600}
+        height={400}
+      />
     </div>
   </section>
 
   <div class="home-contain">
-    <section class="home-posts">
-      <div class="wrapper">
-        <div class="home-section-header">
-          <h2>Latest Posts</h2>
-          <p>Writing on web development, product design, accessibility, work, and more.</p>
-        </div>
-        <div id="home-post-list-heading" class="home-post-list">
-          <ul
-            class="post-list"
-            role="list"
-            aria-labelledby="home-post-list-heading"
-          >
-            {posts.map((post) => <Post post={post} />)}
-          </ul>
-          <div class="home-listing-footer">
-            <a class="more" href="/posts">All Posts<svg class="more-icon" width="9" height="14"><use xlink:href="#arrow"></use></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="home-writing">
       <div class="wrapper">
         <div class="home-section-header">
-          <h2>Writing</h2>
+          <h2>Series</h2>
         </div>
         <div class="home-writing-list">
           <ul class="series-list" role="list">
@@ -62,42 +57,6 @@ const series = (await getCollection("series"))
           </ul>
           <div class="home-listing-footer">
             <a class="more" href="/writing">All Writing<svg class="more-icon"><use xlink:href="#arrow"></use></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="home-projects">
-      <div class="wrapper">
-        <div class="home-section-header">
-          <h2>Selected Projects</h2>
-        </div>
-        <div class="home-project-list">
-          <ul class="project-list" role="list">
-            {
-              projects.map((project) => (
-                <li>
-                  <div class="project-info">
-                    <h3 class="project-title">
-                      <a class="project-link" href={project.data.external_url}>
-                        {project.data.title}
-                      </a>
-                    </h3>
-                    <p class="project-desc">{project.data.description}</p>
-
-                    <a class="project-github" href={project.data.github_url}>
-                      <GitHubIcon />
-                      <span class="screen-reader-text">
-                        {project.data.title} repository on GitHub
-                      </span>
-                    </a>
-                  </div>
-                </li>
-              ))
-            }
-          </ul>
-          <div class="home-listing-footer">
-            <a class="more" href="/projects">All Projects<svg class="more-icon"><use xlink:href="#arrow"></use></svg></a>
           </div>
         </div>
       </div>
