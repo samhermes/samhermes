@@ -3,14 +3,12 @@ layout: ../layouts/PageLayout.astro
 title: About
 ---
 
-<p class="subhead">I believe in the power of the web to educate, inform, and connect.</p>
+I'm a quiet person. People like to remind me of this, in case I've forgotten. I see myself a little differently. I like to daydream, imagining things that don't exist. I think of the future, of the past. My head is a loud place, always busy coming up with something I'd like to happen, or something I don't.
 
-The web can improve your life in ways previously impossible, and that must be protected. To this end, accessibility and performance are incredibly important to my work. Alongside this, I have a deep respect for [the web's grain](https://frankchimero.com/blog/2015/the-webs-grain/), and it informs everything that I create.
+I've been fascinated by computers for a long time. I like the sense of control that they give me. You can repeat the same action and always get the same result. Building things with them means that they don't always work the first time, but you can try again and again until it works. Even after all this time, it still feels amazing when it works.
 
-I got started making websites in high school, where I made small updates to the school's website using the design tab of Dreamweaver. Over time, I moved into writing code. In college, I solidified my skills using [Treehouse](https://teamtreehouse.com) and learned how to use WordPress to deliver client websites.
-
-These days, the web platform is a strange and interesting place. There's always more to learn, and sometimes a little to unlearn.
+In college, I studied computer management, thinking that I'd get to spend more time with computers. Indeed, we have all spent more time with computers. I ran to computers for comfort, and this became complicated very quickly. I can still find comfort here, my cursor blinking in front of me, but I can also find horrible terrors. We can all find horrible terrors.
 
 ## About this site
 
-I designed and developed this site, using [Astro](https://astro.build) to assemble it and [Cloudflare Workers](https://workers.cloudflare.com) to host it. The code is available on [GitHub](https://github.com/samhermes/samhermes.github.io).
+I designed and developed this site, using [Astro](https://astro.build) to assemble it and [Cloudflare Workers](https://workers.cloudflare.com) to host it. The code is available on [GitHub](https://github.com/samhermes/samhermes).

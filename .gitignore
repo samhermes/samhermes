@@ -4,4 +4,3 @@ node_modules
 .obsidian
 .astro
 dist
-.wrangler
