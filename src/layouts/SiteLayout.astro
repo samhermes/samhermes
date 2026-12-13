@@ -62,8 +62,23 @@ const backgroundColor = background ? `background-color: #${background}` : null;
     </main>
     <footer class="site-footer">
       <div class="contain">
-        <p class="copyright">&copy; {currentYear} Sam Hermes</p>
-        <div class="pride"><PrideIcon /></div>
+        <div class="footer-container">
+          <div class="footer-nav">
+            <h3 id="footer-nav-heading" class="screen-reader-text">Navigation</h3>
+            <ul aria-labelledby="footer-nav-heading">
+              <li><a href="/posts">Posts</a></li>
+              <li><a href="/projects">Projects</a></li>
+              <li><a href="/writing">Writing</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="https://samhermes.typeform.com/to/d4C4FT">Contact</a></li>
+            </ul>
+          </div>
+
+          <p class="copyright">&copy; {currentYear} Sam Hermes</p>
+        </div>
+        <div class="footer-pride">
+          <div class="pride"><PrideIcon /></div>
+        </div>
       </div>
     </footer>
   </body>

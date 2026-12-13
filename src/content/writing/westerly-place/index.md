@@ -13,4 +13,5 @@ cover: {
 }
 description: They couldn’t imagine leaving such a perfect utopia.
 tags: ['Gay Short Story', 'LGBTQ Story']
+backgroundColor: F1E9D2
 ---

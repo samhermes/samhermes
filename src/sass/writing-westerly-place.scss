@@ -24,8 +24,12 @@
 
     svg {
       display: block;
-      width: 18.75rem;
+      width: 15.625rem;
       height: auto;
+
+      @media screen and (min-width: 37.5em) {
+        width: 18.75rem;
+      }
 
       path {
         fill: black;

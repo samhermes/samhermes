@@ -122,6 +122,7 @@ a.external {
 /* Site Footer */
 
 .site-footer {
+  border-top: 0.09375rem solid rgba(255, 255, 255, 0.09);
   color: rgba(255, 255, 255, 0.91);
   padding: 1.5rem 0 3rem;
   margin: 0;
@@ -133,6 +134,58 @@ a.external {
     margin: 0 auto;
     max-width: var(--site-max);
     width: calc(100% - (var(--site-edge) * 2));
+
+    &:not(:last-child) {
+      margin-bottom: 3rem;
+    }
+  }
+
+  .footer-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .footer-nav {
+    ul {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0.5rem;
+
+      @media screen and (min-width: 37.5em) {
+        flex-direction: row;
+        gap: 1.3rem;
+      }
+    }
+
+    li {
+      font-size: 0.9rem;
+
+      @media screen and (min-width: 25em) {
+        font-size: 1rem;
+      }
+
+      a {
+        display: block;
+        font-weight: 500;
+        transition: opacity 0.15s cubic-bezier(0.65, 0.05, 0.36, 1);
+        color: inherit;
+
+        &:hover {
+          opacity: 0.5;
+        }
+      }
+    }
+  }
+
+  .footer-pride {
+    @media screen and not (min-width: 37.5em) {
+      display: flex;
+      align-items: flex-end;
+    }
   }
 
   .copyright {
